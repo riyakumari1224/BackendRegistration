@@ -2,7 +2,12 @@ import mongoose from "mongoose";
 
 const connectDB = async () => {
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/beginner_db");
+    const mongoUri = process.env.MONGO_URI?.trim();
+    if (!mongoUri) {
+      throw new Error("MONGO_URI is not set in the environment (.env)");
+    }
+
+    await mongoose.connect(mongoUri);
 
     console.log("MongoDB Connected Successfully!");
   } catch (error) {
